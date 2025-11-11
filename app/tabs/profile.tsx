@@ -1,4 +1,5 @@
 import * as ImagePicker from 'expo-image-picker';
+import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -28,6 +29,7 @@ interface Profile {
 
 export default function Profile() {
   const { user, signOut } = useAuth();
+  const router = useRouter();
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [watchedFilms, setWatchedFilms] = useState<Film[]>([]);
@@ -161,6 +163,9 @@ export default function Profile() {
             const { error } = await signOut();
             if (error) {
               Alert.alert('Error', error.message || 'Failed to sign out');
+            } else {
+              // Navigate to login screen after successful sign out
+              router.replace('/auth/login');
             }
           }
         }

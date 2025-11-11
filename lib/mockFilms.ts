@@ -10,7 +10,7 @@ export const mockFilms = [
       {
         id: 'clip-1',
         title: 'Sintel — Opening Scene',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=30',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=40',
         duration: 60,
         order: 0,
         isPremium: false,
@@ -18,7 +18,7 @@ export const mockFilms = [
       {
         id: 'clip-2',
         title: 'Sintel — The Chase',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=90',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=100',
         duration: 60,
         order: 1,
         isPremium: false,
@@ -26,7 +26,7 @@ export const mockFilms = [
       {
         id: 'clip-3',
         title: 'Sintel — Cliffside',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=150',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=160',
         duration: 60,
         order: 2,
         isPremium: false,
@@ -34,7 +34,7 @@ export const mockFilms = [
       {
         id: 'clip-4',
         title: 'Sintel — Forest Walk',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=210',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=220',
         duration: 60,
         order: 3,
         isPremium: false,
@@ -42,7 +42,7 @@ export const mockFilms = [
       {
         id: 'clip-5',
         title: 'Sintel — River Crossing',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=270',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=280',
         duration: 60,
         order: 4,
         isPremium: false,
@@ -50,15 +50,15 @@ export const mockFilms = [
       {
         id: 'clip-6',
         title: 'Sintel — Hidden Path',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=330',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=340',
         duration: 60,
         order: 5,
-        isPremium: false,
+        isPremium: true,
       },
       {
         id: 'clip-7',
         title: 'Sintel — Mountain Pass',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=390',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=400',
         duration: 60,
         order: 6,
         isPremium: true,
@@ -66,7 +66,7 @@ export const mockFilms = [
       {
         id: 'clip-8',
         title: 'Sintel — Reunion',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=450',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=460',
         duration: 60,
         order: 7,
         isPremium: true,
@@ -74,7 +74,7 @@ export const mockFilms = [
       {
         id: 'clip-9',
         title: 'Sintel — Storm',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=510',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=520',
         duration: 60,
         order: 8,
         isPremium: true,
@@ -82,7 +82,7 @@ export const mockFilms = [
       {
         id: 'clip-10',
         title: 'Sintel — Aftermath',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=570',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=580',
         duration: 60,
         order: 9,
         isPremium: true,
@@ -90,7 +90,7 @@ export const mockFilms = [
       {
         id: 'clip-11',
         title: 'Sintel — Finale',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=630',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=640',
         duration: 60,
         order: 10,
         isPremium: true,
@@ -98,7 +98,7 @@ export const mockFilms = [
       {
         id: 'clip-12',
         title: 'Sintel — Epilogue',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=690',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=700',
         duration: 60,
         order: 11,
         isPremium: true,
@@ -107,7 +107,7 @@ export const mockFilms = [
     currentClipIndex: 0,
     lastWatchedAt: new Date().toISOString(),
   totalClips: 12,
-  freeClipLimit: 3,
+  freeClipLimit: 5,
     isPremium: false,
   },
   {
@@ -119,16 +119,16 @@ export const mockFilms = [
       {
         id: 'clip-3',
         title: 'Sintel — Night Passage',
-        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=30',
+        hlsUrl: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4?start=40',
         duration: 60,
         order: 0,
-        isPremium: false,
+        isPremium: true,
       },
     ],
     currentClipIndex: 0,
     lastWatchedAt: new Date().toISOString(),
     totalClips: 1,
     freeClipLimit: 1,
-    isPremium: false,
+    isPremium: true,
   },
 ];
