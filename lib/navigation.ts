@@ -20,8 +20,9 @@ export const navigate = {
     const route = filmId ? `/tabs/watch?filmId=${filmId}` : AppRoutes.WATCH;
     router.replace(route as any);
   },
-  toLibrary: () => router.push(AppRoutes.LIBRARY as any),
-  toProfile: () => router.push(AppRoutes.PROFILE as any),
+  // Use replace for main tab redirects so auth screens are not left on the back stack
+  toLibrary: () => router.replace(AppRoutes.LIBRARY as any),
+  toProfile: () => router.replace(AppRoutes.PROFILE as any),
   
   // Generic navigation with type assertion
   to: (route: string) => router.push(route as any),

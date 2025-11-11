@@ -1,19 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { clipsService, Film } from '@/lib/clipsService';
+import { router } from 'expo-router';
+import React, { useEffect, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-  Image,
   ActivityIndicator,
   Alert,
-  SafeAreaView,
   Dimensions,
+  FlatList,
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { useAuth } from '@/contexts/AuthContext';
-import { router } from 'expo-router';
-import { clipsService, Film } from '@/lib/clipsService';
 
 const { width: screenWidth } = Dimensions.get('window');
 const ITEM_WIDTH = (screenWidth - 60) / 2; // 2 columns with 20px margins
@@ -24,6 +24,18 @@ interface FilmCardProps {
 }
 
 const FilmCard: React.FC<FilmCardProps> = ({ film, onPress }) => {
+  const [imageUri, setImageUri] = useState<string>(film.coverImageUrl || '');
+
+  const handleImageError = () => {
+    console.debug('Image failed to load for film:', film.id, imageUri);
+    // Fallback to a reliable HTTPS placeholder
+    setImageUri('https://via.placeholder.com/800x450.png?text=No+Image');
+  };
+
+  const handleImageLoad = () => {
+    console.debug('Image loaded for film:', film.id, imageUri);
+  };
+
   return (
     <TouchableOpacity
       style={styles.filmCard}
@@ -32,9 +44,11 @@ const FilmCard: React.FC<FilmCardProps> = ({ film, onPress }) => {
     >
       <View style={styles.filmImageContainer}>
         <Image 
-          source={{ uri: film.coverImageUrl }} 
+          source={{ uri: imageUri }} 
           style={styles.filmImage}
           resizeMode="cover"
+          onError={handleImageError}
+          onLoad={handleImageLoad}
         />
         
         {/* Premium badge */}
@@ -156,16 +170,16 @@ export default function Library() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   loadingText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 18,
     marginTop: 10,
   },
@@ -173,16 +187,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#333',
+    borderBottomColor: '#e0e0e0',
   },
   headerTitle: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 28,
     fontWeight: 'bold',
     marginBottom: 5,
   },
   headerSubtitle: {
-    color: '#999',
+    color: '#666',
     fontSize: 16,
   },
   listContainer: {
@@ -195,7 +209,7 @@ const styles = StyleSheet.create({
   filmCard: {
     width: ITEM_WIDTH,
     marginBottom: 20,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#f5f5f5',
     borderRadius: 12,
     overflow: 'hidden',
   },
@@ -207,13 +221,13 @@ const styles = StyleSheet.create({
   filmImage: {
     width: '100%',
     height: '100%',
-    backgroundColor: '#333',
+    backgroundColor: '#ddd',
   },
   premiumBadge: {
     position: 'absolute',
     top: 8,
     right: 8,
-    backgroundColor: '#e50914',
+    backgroundColor: '#c382b2',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
@@ -227,7 +241,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 8,
     right: 8,
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 4,
@@ -241,19 +255,19 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   filmTitle: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 4,
   },
   filmDescription: {
-    color: '#999',
+    color: '#666',
     fontSize: 14,
     lineHeight: 18,
     marginBottom: 8,
   },
   clipCount: {
-    color: '#e50914',
+    color: '#c382b2',
     fontSize: 12,
     fontWeight: 'bold',
   },
@@ -262,13 +276,13 @@ const styles = StyleSheet.create({
     paddingVertical: 60,
   },
   emptyText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 20,
     fontWeight: 'bold',
     marginBottom: 8,
   },
   emptySubtext: {
-    color: '#999',
+    color: '#666',
     fontSize: 16,
   },
 });

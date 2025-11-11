@@ -1,15 +1,15 @@
-import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#e50914',
+        tabBarActiveTintColor: '#c382b2',
         tabBarInactiveTintColor: '#999',
         tabBarStyle: {
-          backgroundColor: '#000',
-          borderTopColor: '#333',
+          backgroundColor: '#ffffff',
+          borderTopColor: '#ddd',
         },
         headerShown: false,
       }}

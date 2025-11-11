@@ -1,16 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  StyleSheet, 
-  Alert,
-  Image,
-  ScrollView,
-  ActivityIndicator
+import * as ImagePicker from 'expo-image-picker';
+import React, { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Alert,
+    Image,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { useAuth } from '../../contexts/AuthContext';
-import * as ImagePicker from 'expo-image-picker';
 import { supabase } from '../../lib/supabase';
 
 // Type definitions
@@ -220,7 +220,7 @@ export default function Profile() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   header: {
     alignItems: 'center',
@@ -236,32 +236,32 @@ const styles = StyleSheet.create({
     height: 120,
     borderRadius: 60,
     borderWidth: 3,
-    borderColor: '#e50914',
+    borderColor: '#c382b2',
   },
   placeholderImage: {
     width: 120,
     height: 120,
     borderRadius: 60,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#f5f5f5',
     borderWidth: 2,
-    borderColor: '#333',
+    borderColor: '#ddd',
     justifyContent: 'center',
     alignItems: 'center',
   },
   placeholderText: {
-    color: '#666',
+    color: '#999',
     fontSize: 12,
     textAlign: 'center',
   },
   username: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#1a1a1a',
     marginBottom: 5,
   },
   email: {
     fontSize: 16,
-    color: '#999',
+    color: '#666',
   },
   section: {
     padding: 20,
@@ -269,39 +269,41 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#1a1a1a',
     marginBottom: 15,
   },
   emptyText: {
-    color: '#666',
+    color: '#999',
     fontSize: 16,
     textAlign: 'center',
     padding: 20,
   },
   filmItem: {
     padding: 15,
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#f5f5f5',
     borderRadius: 8,
     marginBottom: 10,
   },
   filmTitle: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 16,
   },
   signOutButton: {
-    backgroundColor: '#333',
+    backgroundColor: '#f5f5f5',
     margin: 20,
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#ddd',
   },
   signOutText: {
-    color: '#e50914',
+    color: '#c382b2',
     fontSize: 18,
     fontWeight: 'bold',
   },
   errorText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 18,
     textAlign: 'center',
     marginTop: 50,

@@ -1,16 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Alert,
-  ActivityIndicator,
-  SafeAreaView,
-} from 'react-native';
 import { useAuth } from '@/contexts/AuthContext';
-import { useLocalSearchParams } from 'expo-router';
-import VerticalVideoPlayer from '../../components/VerticalVideoPlayer';
 import { clipsService, Film, WatchProgress } from '@/lib/clipsService';
+import { useLocalSearchParams } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import VerticalVideoPlayer from '../../components/VerticalVideoPlayer';
 
 export default function Watch() {
   const { user } = useAuth();
@@ -136,7 +135,7 @@ export default function Watch() {
   }
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <VerticalVideoPlayer
         clips={film.clips}
         initialClipIndex={currentClipIndex}
@@ -144,34 +143,34 @@ export default function Watch() {
         onProgress={handleProgress}
         filmTitle={film.title}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   loadingContainer: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
   },
   loadingText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 18,
     marginTop: 10,
   },
   errorContainer: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
   },
   errorText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 18,
   },
 });

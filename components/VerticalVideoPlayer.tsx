@@ -1,17 +1,17 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { Audio, AVPlaybackStatus, ResizeMode, Video } from 'expo-av';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  View,
-  StyleSheet,
-  TouchableOpacity,
-  Text,
   Dimensions,
-  StatusBar,
   FlatList,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
   ViewabilityConfig,
   ViewToken,
 } from 'react-native';
-import { Video, ResizeMode, AVPlaybackStatus, Audio } from 'expo-av';
-import { Ionicons } from '@expo/vector-icons';
 
 interface Clip {
   id: string;
@@ -60,6 +60,9 @@ const VideoItem: React.FC<VideoItemProps> = ({
   const [isLoaded, setIsLoaded] = useState(false);
   const videoRef = useRef<Video>(null);
   const controlsTimeoutRef = useRef<number | null>(null);
+  const [startTime, setStartTime] = useState<number>(0);
+  const hasSeekedRef = useRef<boolean>(false);
+  const hasAutoPlayedRef = useRef<boolean>(false);
 
   // Handle visibility changes
   useEffect(() => {
@@ -88,6 +91,19 @@ const VideoItem: React.FC<VideoItemProps> = ({
     };
   }, [showControls]);
 
+  // Parse ?start=<seconds> query param from the clip URL (demo-only)
+  useEffect(() => {
+    hasSeekedRef.current = false;
+    hasAutoPlayedRef.current = false;
+    try {
+      const m = clip.hlsUrl.match(/[?&]start=(\d+)/);
+      const s = m ? parseInt(m[1], 10) : 0;
+      setStartTime(Number.isNaN(s) ? 0 : s);
+    } catch (e) {
+      setStartTime(0);
+    }
+  }, [clip.hlsUrl]);
+
   const togglePlayPause = async () => {
     if (!videoRef.current || !isLoaded) return;
     
@@ -109,7 +125,7 @@ const VideoItem: React.FC<VideoItemProps> = ({
     setShowControls(!showControls);
   };
 
-  const handlePlaybackStatusUpdate = (status: AVPlaybackStatus) => {
+  const handlePlaybackStatusUpdate = async (status: AVPlaybackStatus) => {
     if (status.isLoaded) {
       setIsLoaded(true);
       const currentTimeSeconds = status.positionMillis / 1000;
@@ -122,12 +138,25 @@ const VideoItem: React.FC<VideoItemProps> = ({
       // Call progress callback
       onProgress(currentTimeSeconds, durationSeconds);
       
-      // Auto-play when video loads and is visible
-      if (!status.isPlaying && isVisible && !status.didJustFinish) {
-        // Only auto-play on initial load
-        if (currentTimeSeconds === 0) {
-          videoRef.current?.playAsync();
-            }
+      // Demo: seek to startTime if provided (only once)
+      if (!hasSeekedRef.current && isVisible && startTime > 0) {
+        try {
+          await videoRef.current?.setPositionAsync(startTime * 1000);
+          hasSeekedRef.current = true;
+        } catch (e) {}
+      }
+
+      // Auto-play only on initial load (after seeking) or when clip becomes visible
+      if (!hasAutoPlayedRef.current && isVisible && !status.isPlaying && !status.didJustFinish) {
+        // Only auto-play if we've finished seeking or there's no startTime to seek to
+        if (hasSeekedRef.current || startTime === 0) {
+          try {
+            await videoRef.current?.playAsync();
+            hasAutoPlayedRef.current = true;
+          } catch (e) {
+            console.error('Error auto-playing video:', e);
+          }
+        }
       }
       
       // Handle video end
@@ -335,7 +364,7 @@ export default function VerticalVideoPlayer({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   videoItem: {
     width: screenWidth,
@@ -357,10 +386,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    backgroundColor: 'rgba(255, 255, 255, 0.7)',
   },
   loadingText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 18,
   },
   playButtonOverlay: {
@@ -369,11 +398,13 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
+    width: '100%',
+    height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
   },
   playButton: {
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: 'rgba(255, 255, 255, 0.8)',
     borderRadius: 50,
     padding: 20,
   },
@@ -387,20 +418,20 @@ const styles = StyleSheet.create({
     pointerEvents: 'none', // Don't block touches
   },
   clipCounter: {
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
   },
   clipCounterText: {
-    color: '#e50914',
+    color: '#c382b2',
     fontSize: 14,
     fontWeight: 'bold',
   },
   verticalProgressContainer: {
     width: 4,
     height: 200,
-    backgroundColor: 'rgba(255, 255, 255, 0.3)',
+    backgroundColor: 'rgba(0, 0, 0, 0.2)',
     borderRadius: 2,
     overflow: 'hidden',
   },
@@ -411,7 +442,7 @@ const styles = StyleSheet.create({
   },
   verticalProgressFill: {
     width: '100%',
-    backgroundColor: '#e50914',
+    backgroundColor: '#c382b2',
     borderRadius: 2,
   },
   bottomPanel: {
@@ -422,24 +453,24 @@ const styles = StyleSheet.create({
     pointerEvents: 'none', // Don't block touches
   },
   clipInfo: {
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: 'rgba(255, 255, 255, 0.95)',
     padding: 15,
     borderRadius: 10,
   },
   filmTitle: {
-    color: '#e50914',
+    color: '#c382b2',
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 5,
   },
   clipTitle: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 5,
   },
   timeInfo: {
-    color: '#ccc',
+    color: '#666',
     fontSize: 14,
   },
   swipeInstructions: {
@@ -451,9 +482,9 @@ const styles = StyleSheet.create({
     pointerEvents: 'none', // Don't block touches
   },
   swipeText: {
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 16,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
     paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: 20,

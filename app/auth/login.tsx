@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
-import { 
-  View, 
-  Text, 
-  TextInput, 
-  TouchableOpacity, 
-  StyleSheet, 
-  Alert,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform
-} from 'react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import { navigate } from '@/lib/navigation';
+import React, { useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
+} from 'react-native';
 
 export default function Login() {
   const [email, setEmail] = useState<string>('');
@@ -32,8 +33,8 @@ export default function Login() {
     if (error) {
       Alert.alert('Login Error', error.message || 'Login failed');
     } else {
-      // Navigation will be handled automatically by the auth state change
-      navigate.toWatch();
+      // After successful login, send users to the Library tab as the first screen
+      navigate.toLibrary();
     }
   };
 
@@ -43,14 +44,18 @@ export default function Login() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <View style={styles.content}>
-        <Text style={styles.title}>Welcome to Tinky</Text>
+        <Image 
+          source={require('@/assets/images/tinky.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
         <Text style={styles.subtitle}>Sign in to continue watching</Text>
 
         <View style={styles.inputContainer}>
           <TextInput
             style={styles.input}
             placeholder="Email"
-            placeholderTextColor="#666"
+            placeholderTextColor="#999"
             value={email}
             onChangeText={setEmail}
             autoCapitalize="none"
@@ -61,7 +66,7 @@ export default function Login() {
           <TextInput
             style={styles.input}
             placeholder="Password"
-            placeholderTextColor="#666"
+            placeholderTextColor="#999"
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -95,7 +100,7 @@ export default function Login() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: '#ffffff',
   },
   content: {
     flex: 1,
@@ -105,13 +110,19 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#1a1a1a',
     textAlign: 'center',
     marginBottom: 8,
   },
+  logo: {
+    width: 200,
+    height: 200,
+    marginBottom: 20,
+    alignSelf: 'center',
+  },
   subtitle: {
     fontSize: 16,
-    color: '#999',
+    color: '#666',
     textAlign: 'center',
     marginBottom: 40,
   },
@@ -119,17 +130,17 @@ const styles = StyleSheet.create({
     marginBottom: 30,
   },
   input: {
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#f5f5f5',
     borderRadius: 8,
     padding: 16,
-    color: '#fff',
+    color: '#1a1a1a',
     fontSize: 16,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#333',
+    borderColor: '#ddd',
   },
   button: {
-    backgroundColor: '#e50914', // Netflix-style red
+    backgroundColor: '#c382b2', // Magenta
     borderRadius: 8,
     padding: 16,
     alignItems: 'center',
@@ -149,11 +160,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   footerText: {
-    color: '#999',
+    color: '#666',
     fontSize: 16,
   },
   linkText: {
-    color: '#e50914',
+    color: '#c382b2',
     fontSize: 16,
     fontWeight: 'bold',
   },

@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { useAuth } from '@/contexts/AuthContext';
 import { navigate } from '@/lib/navigation';
+import { useEffect } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 export default function Index() {
   const { user, loading } = useAuth();
@@ -11,8 +11,8 @@ export default function Index() {
       // Add a small delay to ensure the navigation system is ready
       const timer = setTimeout(() => {
         if (user) {
-          // User is authenticated, redirect to main app
-          navigate.toWatch();
+          // User is authenticated, redirect to Library as the first screen
+          navigate.toLibrary();
         } else {
           // User is not authenticated, redirect to login
           navigate.toLogin();

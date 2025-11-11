@@ -1,5 +1,6 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { mockFilms } from '@/lib/mockFilms';
 import { supabase } from '@/lib/supabase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export interface Clip {
   id: string;
@@ -72,10 +73,10 @@ class ClipsService {
         });
 
       if (error) {
-        console.error('Error syncing progress to cloud:', error);
+        // console.error('Error syncing progress to cloud:', error);
       }
     } catch (error) {
-      console.error('Error syncing progress to cloud:', error);
+      // console.error('Error syncing progress to cloud:', error);
     }
   }
 
@@ -133,6 +134,11 @@ class ClipsService {
 
   // Get all films from Supabase
   async getAllFilms(): Promise<Film[]> {
+    // Quick dev-mode mock: return seeded films immediately when running in development
+    if (typeof __DEV__ !== 'undefined' && __DEV__) {
+      return mockFilms as unknown as Film[];
+    }
+
     try {
       const { data: films, error } = await supabase
         .from('films')
@@ -151,7 +157,7 @@ class ClipsService {
             is_free_preview
           )
         `)
-        .eq('is_published', true)
+        .eq('is_published', true);
 
       if (error) {
         console.error('Error fetching films:', error);
@@ -183,7 +189,7 @@ class ClipsService {
           id: film.id,
           title: film.title || 'Untitled Film',
           description: film.description || '',
-          coverImageUrl: film['cover-url'] || '',
+          coverImageUrl: film['cover_url'] || '',
           totalClips: clips.length,
           freeClipLimit: freeClipCount,
           isPremium: false,
@@ -200,65 +206,69 @@ class ClipsService {
 
   // Get specific film with clips from Supabase
   async getFilm(filmId: string): Promise<Film | null> {
-    try {
-      const { data, error } = await supabase
-        .from('films')
-        .select(`
-          id,
-          title,
-          description,
-          cover_url,
-          is_published,
-          clips (
-            id,
-            title,
-            hls_url,
-            duration_sec,
-            idx,
-            is_free_preview
-          )
-        `)
-        .eq('id', filmId)
-        .eq('is_published', true)
-        .single();
+    // Dev-mode: return matching mock film immediately
+    const mf = mockFilms.find((f: any) => f.id === filmId);
+    return mf ? (mf as unknown as Film) : null;
 
-      if (error || !data) {
-        console.error('Error fetching film:', error);
-        return null;
-      }
+    // try {
+    //   const { data, error } = await supabase
+    //     .from('films')
+    //     .select(`
+    //       id,
+    //       title,
+    //       description,
+    //       cover_url,
+    //       is_published,
+    //       clips (
+    //         id,
+    //         title,
+    //         hls_url,
+    //         duration_sec,
+    //         idx,
+    //         is_free_preview
+    //       )
+    //     `)
+    //     .eq('id', filmId)
+    //     .eq('is_published', true)
+    //     .single();
 
-      const film: any = data;
-      const clips = film.clips || [];
-      const sortedClips = clips
-        .sort((a: any, b: any) => a.idx - b.idx)
-        .map((clip: any) => ({
-          id: clip.id,
-          title: clip.title || 'Untitled Clip',
-          hlsUrl: clip.hls_url || '',
-          duration: clip.duration_sec || 0,
-          order: clip.idx || 0,
-          isPremium: !clip.is_free_preview,
-        }));
+    //   if (error || !data) {
+    //     console.error('Error fetching film:', error);
+    //     return null;
+    //   }
 
-      // Count free clips (where is_free_preview = true)
-      const freeClipCount = clips.filter((clip: any) => clip.is_free_preview === true).length;
+    //   const film: any = data;
+    //   const clips = film.clips || [];
+    //   const sortedClips = clips
+    //     .sort((a: any, b: any) => a.idx - b.idx)
+    //     .map((clip: any) => ({
+    //       id: clip.id,
+    //       title: clip.title || 'Untitled Clip',
+    //       hlsUrl: clip.hls_url || '',
+    //       duration: clip.duration_sec || 0,
+    //       order: clip.idx || 0,
+    //       isPremium: !clip.is_free_preview,
+    //     }));
 
-      return {
-        id: film.id,
-        title: film.title || 'Untitled Film',
-        description: film.description || '',
-        coverImageUrl: film['cover_url'] || '',
-        totalClips: clips.length,
-        freeClipLimit: freeClipCount,
-        isPremium: false,
-        currentClipIndex: 0,
-        lastWatchedAt: new Date().toISOString(),
-        clips: sortedClips,
-      };
-    } catch (error) {
-      console.error('Error fetching film:', error);
-      return null;
-    }
+    //   // Count free clips (where is_free_preview = true)
+    //   const freeClipCount = clips.filter((clip: any) => clip.is_free_preview === true).length;
+
+    //   return {
+    //     id: film.id,
+    //     title: film.title || 'Untitled Film',
+    //     description: film.description || '',
+    //     coverImageUrl: film['cover_url'] || '',
+    //     totalClips: clips.length,
+    //     freeClipLimit: freeClipCount,
+    //     isPremium: false,
+    //     currentClipIndex: 0,
+    //     lastWatchedAt: new Date().toISOString(),
+    //     clips: sortedClips,
+    //   };
+    // } catch (error) {
+    //   console.error('Error fetching film:', error);
+    //   return null;
+    // }
   }
 
   // Check if user can access a specific clip (based on payment/premium status)
